@@ -76,3 +76,20 @@ dist-ssr/
 # Playwright
 test-results/
 playwright-report/
+
+# Evidence ledger (claude-starter v4): per-machine lane, checker and Codex
+# records, run logs (mode 600), pid locks and pair-codex run state — written
+# only by scripts/evidence.sh and scripts/task-pair.sh. Never memory, never
+# committed; .claude/done-lanes.trust and tasks/*/donelog are the tracked side.
+.claude/evidence/
+
+# Test and build caches — a lane's run must leave no untracked, unignored
+# file inside its paths (scripts/evidence.sh voids a run that changes them)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
